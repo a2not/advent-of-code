@@ -1,7 +1,6 @@
 import day01
 
-const example =
-  "57
+const example = "57
 57
 55
 57
@@ -24,9 +23,9 @@ const example =
 76"
 
 pub fn part1_example_test() {
-  assert day01.part1(example) == 186276
+  assert day01.part1(example) == 186_276
 }
 
 pub fn part2_example_test() {
-  assert day01.part2(example) == 193050
+  assert day01.part2(example) == 193_050
 }

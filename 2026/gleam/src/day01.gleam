@@ -9,6 +9,7 @@ import gleam/string
 import simplifile
 
 const day = "01"
+
 const input_file = "day01_input.txt"
 
 pub fn main() -> Nil {
