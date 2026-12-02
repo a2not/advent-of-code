@@ -1,0 +1,32 @@
+import day01
+
+const example =
+  "57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76"
+
+pub fn part1_example_test() {
+  assert day01.part1(example) == 186276
+}
+
+pub fn part2_example_test() {
+  assert day01.part2(example) == 193050
+}

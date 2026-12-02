@@ -17,7 +17,7 @@
   # https://devenv.sh/languages/
   languages.rust.enable = true;
   languages.zig.enable = true;
-  languages.odin.enable = true;
+  languages.gleam.enable = true;
 
   # https://devenv.sh/processes/
   # processes.dev.exec = "${lib.getExe pkgs.watchexec} -n -- ls -la";
@@ -44,11 +44,8 @@
   #   zig build test
   # '';
   enterTest = ''
-    cd 2026/odin
-    for day in day??.odin; do \
-      odin test "$day" -file \
-      || exit 1; \
-    done
+    cd 2026/gleam
+    gleam test
   '';
 
   # https://devenv.sh/git-hooks/
