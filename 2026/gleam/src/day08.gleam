@@ -1,3 +1,4 @@
+import gleam/float
 import gleam/int
 import gleam/io
 import gleam/list
@@ -12,7 +13,7 @@ const input_file = "day08_input.txt"
 pub fn main() -> Nil {
   let input = read_input()
   io.println("day " <> day <> " part 1: " <> part1(input))
-  // io.println("day " <> day <> " part 2: " <> part2(input))
+  io.println("day " <> day <> " part 2: " <> part2(input))
 }
 
 fn read_input() -> String {
@@ -80,7 +81,19 @@ fn parse_input(input: String) -> Input {
 }
 
 pub fn part1(input: String) -> String {
+  let input = parse_input(input)
+
+  solve(input)
+}
+
+pub fn part2(input: String) -> String {
   let Input(seed, pstart, plength) = parse_input(input)
+
+  solve(Input(seed, pstart + 100_000_000_000_000, plength))
+}
+
+fn solve(input: Input) {
+  let Input(seed, pstart, plength) = input
 
   list.range(0, plength - 1)
   |> list.map(fn(i) {
@@ -92,31 +105,34 @@ pub fn part1(input: String) -> String {
 
 fn find_letter(seed: String, index: Int) -> String {
   let seed_len = string.length(seed)
-  // base case: if index already inside seed, return it.
   case index < seed_len {
     True -> {
+      // base case: if index already inside seed, return it.
       string.slice(seed, index, 1)
     }
     False -> {
       // n-th round
       // find minimum n s.t.
       // (index+1) - seed_len <= n(n+1)/2
-      let #(round, position) =
-        list.range(0, index)
-        |> list.fold_until(#(0, 0), fn(acc, n) {
-          let index_after_seed = { index + 1 } - seed_len
-          let length_after_seed_on_round_n = n * { n + 1 } / 2
-          case index_after_seed > length_after_seed_on_round_n {
-            True ->
-              list.Continue(#(
-                n + 1,
-                index_after_seed - length_after_seed_on_round_n - 1,
-              ))
-            False -> list.Stop(acc)
-          }
-        })
+      let index_after_seed = { index + 1 } - seed_len
+      let round_guess = case int.square_root(2 * index_after_seed) {
+        Ok(f) -> int.max(1, float.truncate(f))
+        _ -> panic as "sqrt failed"
+      }
+      let round = case
+        list.range(-2, 5)
+        |> list.map(fn(dn) { round_guess + dn })
+        |> list.filter(fn(n) { n >= 0 })
+        |> list.find(fn(n) { index_after_seed <= n * { n + 1 } / 2 })
+      {
+        Ok(n) -> n
+        _ -> panic as { "cannot find round for index " <> int.to_string(index) }
+      }
+      // 0-based index in n-th round only.
+      let position = index_after_seed - round * { round - 1 } / 2 - 1
 
-      // n-th round starts from sequence[n-1:n+n-1] (n letters.)
+      // now the letter at "index" is the same letter in "position"-th letter in "round"-th round
+      // n-th round starts from sequence[n-1:2n-1] (n letters.) and reversed.
       find_letter(seed, round - 1 + { round - 1 - position })
     }
   }
