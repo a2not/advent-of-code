@@ -13,3 +13,9 @@ D is between E and B
 pub fn part1_example_test() {
   assert day07.part1(input) == "10185,13797"
 }
+
+const input_with_x = input <> "X is between F and C\n"
+
+pub fn part2_example_test() {
+  assert day07.part2(input_with_x) == "10185,13797"
+}

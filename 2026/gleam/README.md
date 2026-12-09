@@ -23,6 +23,8 @@ gleam test
 `gleam test` runs `test/aoc_test.gleam`, which uses gleeunit to discover every
 `*_test` function under `test/`.
 
+Day 07 part 2 shells out to `z3`, so the `z3` executable must be on `PATH`.
+
 ## Solving a day
 
 1. Save your input as `dayNN_input.txt`.
